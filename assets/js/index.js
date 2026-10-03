@@ -52,6 +52,7 @@ function getBatteryLevel() {
 }
 
 var infoBox;
+//hello
 
 document.querySelector("#screenshot-icon").onclick = getScreenshot;
 function getScreenshot() {
