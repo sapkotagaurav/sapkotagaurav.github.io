@@ -56,9 +56,6 @@ var infoBox;
 
 document.querySelector("#screenshot-icon").onclick = getScreenshot;
 function getScreenshot() {
-  // domtoimage.toJpeg(document.getElementById('desktop'),{quality:0.9}).then((res)=>{
-  //     console.log(res)
-  // })
   if (infoBox) {
     infoBox.close();
   }
@@ -166,7 +163,7 @@ document.getElementById('blog-icon').onclick= function (){
 document.getElementById('resume-icon').onclick = function(){
     var html =`<div class="pdf">
     <object id="pdf" data="./assets/images/resume.pdf" type="application/pdf" width="600" height="700">
-        alt : <a href="test.pdf">test.pdf</a>
+        <a href="./assets/images/resume.pdf">Download resume.pdf</a>
     </object>
 </div>`
     new WinBox("Resume",{
@@ -204,12 +201,22 @@ const iconOnDblClick = (icon) =>{
     case 'vscode-icon-wrapper':VScode();break;
     case 'aboutme-icon-wrapper':aboutMe();break;
     case "image-icon-wrapper":openGallery();break;
+    case 'projects-icon-wrapper':openProjects();break;
       
       
   
     default:
       break;
   }
+}
+
+//////projects////
+
+const openProjects = () =>{
+  // `projects` is defined in terminal.js
+  new WinBox("Projects",{
+    html:projects
+  })
 }
 
 //////about me////
@@ -264,11 +271,11 @@ const openGallery = () =>{
             <img id="big-image" src="assets/images/gal/1.jpg" alt="Big Display Image">
         </div>
         <div class="thumbnail-container">
-            <img src="assets/images/gal/1.jpg" alt="Thumbnail 1" class="thumbnail" onclick="changeSrc('1.jpg')">
-            <img src="assets/images/gal/2.jpg" alt="Thumbnail 2" class="thumbnail" onclick="changeSrc('2.jpg')">
-            <img src="assets/images/gal/3.jpg" alt="Thumbnail 3" class="thumbnail" onclick="changeSrc('3.jpg')">
-            <img src="assets/images/gal/4.jpg" alt="Thumbnail 4" class="thumbnail" onclick="changeSrc('4.jpg')">
-            <img src="assets/images/gal/5.jpg" alt="Thumbnail 4" class="thumbnail" onclick="changeSrc('5.jpg')">
+            <img src="assets/images/gal/thumbs/1.jpg" alt="Thumbnail 1" class="thumbnail" onclick="changeSrc('1.jpg')">
+            <img src="assets/images/gal/thumbs/2.jpg" alt="Thumbnail 2" class="thumbnail" onclick="changeSrc('2.jpg')">
+            <img src="assets/images/gal/thumbs/3.jpg" alt="Thumbnail 3" class="thumbnail" onclick="changeSrc('3.jpg')">
+            <img src="assets/images/gal/thumbs/4.jpg" alt="Thumbnail 4" class="thumbnail" onclick="changeSrc('4.jpg')">
+            <img src="assets/images/gal/thumbs/5.jpg" alt="Thumbnail 5" class="thumbnail" onclick="changeSrc('5.jpg')">
         </div>
     </div>
     </div>`
@@ -409,7 +416,7 @@ fetch(url).then((data) => {
     document.getElementById("ip").innerHTML = res["ip"];
     document.getElementById(
       "location"
-    ).innerHTML = `${res["city"] === "Folsom" ?"Springfield, Missouri, 65806":res["city"] +","+ res["region"]+","+ res["postal"]}`;
+    ).innerHTML = `${res["city"]}, ${res["region"]}, ${res["postal"]}`;
     document.getElementById("wifi").innerHTML = navigator.onLine
       ? "Connected"
       : "Disconnected";
